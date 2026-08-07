@@ -1,24 +1,20 @@
-
----
-
-### Layout Stylesheet (`style.css`)
-
-```css
-/* ==========================================
-   1. GLOBAL VARIABLES, RESET & CONFIGURATION
-   ========================================== */
+/* ==========================================================================
+   1. GLOBAL VARIABLES, RESET & LAYOUT PARAMETERS
+   ========================================================================== */
 :root {
     --font-primary: 'PT Sans', sans-serif;
     
-    /* Layout Color Archetypes derived directly from mock design */
-    --clr-blue: #2284e6;
-    --clr-green: #d2f3d6;
-    --clr-pink: #ffd3d5;
-    --clr-orange: #ffe9cc;
-    --clr-purple-light: #e4dcfa;
-    --clr-purple-bg: #9284e3;
-    --clr-text-dark: #222222;
-    --clr-text-muted: #666666;
+    /* Exact Color Hex Palette derived from mockup visuals */
+    --clr-blue: #2481e2;
+    --clr-green: #d1f2d9;
+    --clr-pink: #ffd3d6;
+    --clr-orange: #ffe8cc;
+    --clr-purple-light: #e3dbfa;
+    --clr-purple-bg: #9084e3;
+    
+    /* Pure Solid Black & Muted Dark Typography Colors */
+    --clr-text-dark: #000000;
+    --clr-text-muted: #1e1e1e;
 }
 
 * {
@@ -47,7 +43,7 @@ img {
     display: inline-block;
 }
 
-/* Structural Components */
+/* Master Component Buttons */
 .btn {
     padding: 10px 24px;
     border: none;
@@ -55,10 +51,6 @@ img {
     font-weight: 700;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-.btn:hover {
-    opacity: 0.9;
 }
 .btn-white {
     background-color: #ffffff;
@@ -81,22 +73,28 @@ img {
     font-size: 0.8rem;
 }
 .btn-linkedin {
-    background-color: #5548c4;
+    background-color: #9284e3;
     color: #ffffff;
     border: none;
-    padding: 8px 20px;
+    padding: 10px 20px;
     border-radius: 4px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
     font-family: var(--font-primary);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.linkedin-ico {
+    width: 14px;
+    height: 14px;
+    filter: brightness(0) invert(1);
 }
 
-/* ==========================================
-   2. SITE HEADER NAVIGATION
-   ========================================== */
+/* ==========================================================================
+   2. TOP HEADER NAVIGATION
+   ========================================================================== */
 .site-header {
     background-color: var(--clr-blue);
     padding: 15px 0;
@@ -110,143 +108,92 @@ img {
 .logo {
     font-weight: 700;
     font-size: 1.25rem;
-    letter-spacing: 0.5px;
 }
 .menu-toggle {
-    display: none; /* Desktop default behavior */
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.menu-toggle img {
+    width: 24px;
 }
 .main-nav a {
     color: #ffffff;
     text-decoration: none;
     margin-left: 24px;
     font-size: 0.95rem;
-    font-weight: 400;
-}
-.main-nav a:hover {
-    text-decoration: underline;
 }
 
-/* ==========================================
-   3. HERO SERVICES GRID (ASYNCHRONOUS LAYOUT)
-   ========================================== */
-.services-hero {
+/* ==========================================================================
+   3. MOBILE-FIRST BASE STYLES (UNDER 768px DEFAULT)
+   ========================================================================== */
+.main-nav {
+    display: none;
+}
+.grid-services,
+.grid-two-columns,
+.grid-three-columns,
+.grid-about {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.services-hero,
+.strategic-section,
+.testimonials-section,
+.benefits-section,
+.about-section,
+.pricing-cta-section {
     padding: 40px 0;
 }
-.grid-services {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
 .card {
-    padding: 35px 30px;
+    padding: 25px 20px;
     border-radius: 6px;
     position: relative;
     overflow: hidden;
 }
-.card h2 {
-    font-size: 1.75rem;
-    line-height: 1.2;
-    margin-bottom: 12px;
-}
-.card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 12px;
-}
-.card p {
-    font-size: 0.9rem;
-    color: inherit;
-    opacity: 0.9;
-}
-.card-icon {
-    width: 32px;
-    height: 32px;
-    margin-bottom: 15px;
-}
+.card h2 { font-size: 1.5rem; margin-bottom: 10px; }
+.card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.card p { font-size: 0.9rem; color: var(--clr-text-muted); }
+.card-icon { width: 32px; height: 32px; margin-bottom: 15px; }
 
-/* Specific Block Transformations */
 .service-blue {
-    grid-column: span 2;
     background-color: var(--clr-blue);
     color: #ffffff;
     display: flex;
-    align-items: center;
+    flex-direction: column;
 }
-.blue-card-content {
-    width: 60%;
-    z-index: 2;
-}
-.blue-card-content p {
-    margin-bottom: 20px;
-}
+.service-blue p { color: #ffffff !important; }
+.blue-card-content { width: 100%; z-index: 2; }
+.blue-card-content p { margin-bottom: 15px; }
 .card-img-right {
-    position: absolute;
-    right: 30px;
-    bottom: -10px;
-    width: 32%;
-    z-index: 1;
+    display: block;
+    margin-top: 15px;
+    max-width: 150px;
+    align-self: center;
 }
 .service-green { background-color: var(--clr-green); }
 .service-pink { background-color: var(--clr-pink); }
 .service-orange { background-color: var(--clr-orange); }
-.service-purple { background-color: var(--clr-purple-light); }
+.service-purple-light { background-color: var(--clr-purple-light); }
 
-/* ==========================================
-   4. STRATEGIC PLANNING DISPLAY
-   ========================================== */
-.strategic-section {
-    background-color: var(--clr-purple-bg);
-    color: #ffffff;
-    padding: 70px 0;
-}
-.grid-two-columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: center;
-}
-.strategy-left {
-    padding-right: 20px;
-}
-.strategy-left h2 {
-    font-size: 2rem;
-    margin-bottom: 15px;
-}
-.strategy-left p {
-    font-size: 0.95rem;
-    opacity: 0.9;
-}
-.waving-woman {
-    max-width: 280px;
-    margin-bottom: 25px;
-}
-.strategy-right-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+.strategy-left { text-align: center; }
+.strategy-left h2 { font-size: 2rem; margin-bottom: 15px; }
+.strategy-left p { font-size: 0.95rem; color: #ffffff; }
+.waving-woman { max-width: 200px; margin-bottom: 15px; }
+.strategy-right-wrapper { display: flex; justify-content: center; }
 .strategy-right-card {
     background-color: #ffffff;
     color: var(--clr-text-dark);
-    padding: 45px 35px 55px 35px;
+    padding: 30px 20px;
     border-radius: 12px;
     text-align: center;
     position: relative;
-    width: 100%;
-    max-width: 360px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
-.idea-man {
-    max-width: 130px;
-    margin-bottom: 20px;
-}
-.strategy-right-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 10px;
-}
-.strategy-right-card p {
-    font-size: 0.88rem;
-    color: var(--clr-text-muted);
-}
+.idea-man { max-width: 100px; margin-bottom: 15px; }
+.strategy-right-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.strategy-right-card p { font-size: 0.88rem; color: var(--clr-text-muted); }
 .small-badge {
     position: absolute;
     bottom: -20px;
@@ -260,212 +207,147 @@ img {
     box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
-/* ==========================================
-   5. TESTIMONIAL PANEL LISTS
-   ========================================== */
-.testimonials-section {
-    padding: 70px 0;
-    background-color: #ffffff;
-}
-.centered-header {
-    text-align: center;
-}
-.section-tag {
-    font-size: 0.75rem;
-    letter-spacing: 1.5px;
-    color: var(--clr-purple-bg);
-    font-weight: 700;
-}
-.testimonials-section h2 { 
-    margin: 10px 0; 
-    font-size: 1.85rem; 
-}
-.section-sub { 
-    color: var(--clr-text-muted); 
-    margin-bottom: 40px;
-    font-size: 0.95rem;
-}
-.testimonials-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 680px;
-    margin: 0 auto;
-    text-align: left;
-}
-.testimonial-bar {
-    display: flex;
-    align-items: center;
-    padding: 20px 30px;
-    border-radius: 6px;
-    gap: 25px;
-}
-.user-avatar {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-}
-.testimonial-content p {
-    font-size: 0.92rem;
-    line-height: 1.4;
-    color: var(--clr-text-dark);
-}
-.testimonial-content h4 { 
-    margin-top: 6px; 
-    font-size: 0.85rem;
-    font-weight: 700;
-}
-.quote-ico { 
-    width: 10px; 
-    display: inline-block; 
-}
-.quote-ico.left { margin-right: 4px; vertical-align: top; }
-.quote-ico.right { margin-left: 4px; vertical-align: bottom; }
-
+.centered-header { text-align: center; }
+.section-tag { font-size: 0.75rem; letter-spacing: 1.5px; color: var(--clr-purple-bg); font-weight: 700; }
+.testimonials-section h2 { margin: 10px 0; font-size: 1.5rem; }
+.section-sub { color: var(--clr-text-muted); margin-bottom: 30px; font-size: 0.9rem; }
+.testimonials-list { display: flex; flex-direction: column; gap: 15px; }
+.testimonial-bar { display: flex; flex-direction: column; align-items: center; padding: 20px; border-radius: 6px; gap: 15px; text-align: center; }
+.user-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+.testimonial-content p { font-size: 0.92rem; line-height: 1.4; color: var(--clr-text-dark); }
+.testimonial-content h4 { margin-top: 6px; font-size: 0.85rem; font-weight: 700; }
+.quote-ico { width: 14px; height: auto; display: inline-block; }
+.quote-ico.left { margin-right: 6px; vertical-align: top; }
+.quote-ico.right { margin-left: 6px; vertical-align: bottom; }
 .t-pink { background-color: var(--clr-pink); }
 .t-orange { background-color: var(--clr-orange); }
 .t-green { background-color: var(--clr-green); }
 
-/* ==========================================
-   6. BENEFITS MODULAR GRID
-   ========================================== */
-.benefits-section {
-    background-color: var(--clr-purple-bg);
-    color: #ffffff;
-    padding: 75px 0;
-}
-.benefits-title {
-    text-align: center;
-    margin-bottom: 45px;
-    font-size: 1.85rem;
-}
-.grid-three-columns {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-.benefit-card {
-    background-color: #f7f6ff;
-    color: var(--clr-text-dark);
-    padding: 30px;
-    border-radius: 6px;
-}
-.benefit-num {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #9284e3;
-    line-height: 1;
-}
-.benefit-card h3 { 
-    margin: 12px 0 8px 0; 
-    font-size: 1.15rem; 
-}
-.benefit-card p { 
-    font-size: 0.85rem; 
-    margin-bottom: 20px; 
-    color: var(--clr-text-muted);
-    line-height: 1.4;
-}
+.benefits-title { text-align: center; margin-bottom: 30px; font-size: 1.5rem; }
+.benefit-card { background-color: #f7f6ff; color: var(--clr-text-dark); padding: 25px; border-radius: 6px; }
+.benefit-num { font-size: 1.6rem; font-weight: 700; color: #9284e3; }
+.benefit-card h3 { margin: 10px 0 5px 0; font-size: 1.1rem; }
+.benefit-card p { font-size: 0.85rem; margin-bottom: 15px; color: var(--clr-text-muted); }
 
-/* ==========================================
-   7. ABOUT US STRUCTURAL CONTAINER
-   ========================================== */
-.about-section {
-    padding: 90px 0;
+.about-left h2 { font-size: 1.8rem; color: #9284e3; margin-bottom: 15px; font-weight: 700; }
+.about-left p { margin-bottom: 15px; color: #555555; font-size: 0.9rem; }
+.about-right-profile { text-align: center; position: relative; padding: 20px 0; }
+.boss-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; display: block; margin-left: auto; margin-right: auto; }
+.about-right-profile blockquote { font-style: italic; font-size: 1.1rem; color: var(--clr-blue); margin-bottom: 15px; font-weight: 700; }
+.large-quote-bg { display: none; }
+
+.pricing-cta-section { background-color: var(--clr-purple-bg); color: #ffffff; text-align: center; }
+.pricing-cta-section h3 { font-weight: 400; margin: 12px 0 6px 0; font-size: 1.35rem; }
+.price-title { font-size: 2.5rem; color: #fff176; margin-bottom: 10px; font-weight: 700; }
+.pricing-cta-section p { margin-bottom: 25px; font-size: 0.95rem; }
+.cta-subtext { margin-top: 10px; font-size: 0.8rem !important; opacity: 0.85; }
+.cta-subtext img { width: 10px; vertical-align: middle; margin-right: 4px; }
+.bottom-credits { margin-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 20px; font-size: 0.8rem; opacity: 0.7; }
+
+/* ==========================================================================
+   4. DESKTOP MEDIA QUERY OVERRIDES (768px AND UP STRUCTURES)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .menu-toggle {
+        display: none;
+    }
+    .main-nav {
+        display: block;
+    }
+    .grid-services {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+    .service-blue {
+        grid-column: span 2;
+        flex-direction: row;
+    }
+    .blue-card-content {
+        width: 60%;
+    }
+    .card-img-right {
+        position: absolute;
+        right: 30px;
+        bottom: -10px;
+        width: 32%;
+        margin-top: 0;
+    }
+    .grid-two-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+    }
+    .strategy-left {
+        text-align: left;
+    }
+    .waving-woman {
+        max-width: 280px;
+        margin-bottom: 25px;
+    }
+    .strategy-right-card {
+        padding: 45px 35px 55px 35px;
+        max-width: 360px;
+    }
+    .idea-man {
+        max-width: 130px;
+        margin-bottom: 20px;
+    }
+    .testimonials-section h2 { font-size: 1.85rem; }
+    .testimonials-list { max-width: 680px; }
+    .testimonial-bar { flex-direction: row; padding: 20px 30px; text-align: left; gap: 25px; }
+    
+    .benefits-title { font-size: 1.85rem; margin-bottom: 45px; }
+    .grid-three-columns { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    
+    /* About Us Precise Layout Adjustments */
+    .grid-about { 
+        grid-template-columns: 1.2fr 0.8fr; 
+        gap: 60px; 
+        align-items: flex-start;
+    }
+    .about-left h2 { font-size: 2.5rem; margin-bottom: 25px; }
+    .about-left p { font-size: 0.95rem; line-height: 1.6; }
+    .about-right-profile { text-align: left; padding-top: 20px; }
+    .boss-img { width: 130px; height: 130px; margin: 0 0 20px 0; }
+    .about-right-profile blockquote { font-size: 1.3rem; line-height: 1.4; margin-bottom: 20px; }
+    .large-quote-bg { display: block; position: absolute; right: 0; top: -10px; width: 45px; opacity: 1; }
+    
+    .price-title { font-size: 3.5rem; }
+}
+/* Locate this structural section inside your stylesheet */
+.strategy-right-card {
     background-color: #ffffff;
-}
-.grid-about {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 60px;
-    align-items: center;
-}
-.about-left h2 { 
-    font-size: 2.25rem; 
-    color: var(--clr-purple-bg); 
-    margin-bottom: 20px; 
-}
-.about-left p { 
-    margin-bottom: 18px; 
-    color: var(--clr-text-muted);
-    font-size: 0.95rem;
-}
-.about-right-profile {
+    color: var(--clr-text-dark);
+    padding: 30px 20px;
+    border-radius: 12px;
     text-align: center;
-    position: relative;
-    padding: 20px;
+    position: relative; /* Essential property to contain absolute positioning */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
-.boss-img {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 15px;
-}
-.about-right-profile blockquote {
-    font-style: italic;
-    font-size: 1.15rem;
-    color: var(--clr-blue);
-    margin-bottom: 20px;
-    font-weight: 700;
-    line-height: 1.3;
-}
-.large-quote-bg {
+
+/* Ensure your badge selector sets structural boundary rules */
+.small-badge {
     position: absolute;
-    right: 40px;
-    top: 0px;
-    width: 32px;
-    opacity: 0.2;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;       /* Sets specific boundaries so the vector displays correctly */
+    height: 40px;      /* Ensures the shape remains balanced */
+    background-color: #ffffff;
+    padding: 8px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 5;        /* Brings the container forward over adjacent panel lines */
+}
+/* Restricts the visual logo boundaries inside your header bar container */
+.logo-img-graphic {
+    width: 32px;               /* Constrains the icon width to look like a small logo */
+    height: auto;              /* Retains original asset dimensions without warping */
+    display: block;            /* Clears default inline structural baselines */
 }
 
-/* ==========================================
-   8. PRICING PANELS & FOOTER WRAPPER
-   ========================================== */
-.pricing-cta-section {
-    background-color: var(--clr-purple-bg);
-    color: #ffffff;
-    padding: 70px 0 25px 0;
-    text-align: center;
-}
-.cta-tag { 
-    font-size: 0.75rem; 
-    opacity: 0.8; 
-    letter-spacing: 1.5px;
-    font-weight: 700;
-}
-.pricing-cta-section h3 { 
-    font-weight: 400; 
-    margin: 12px 0 6px 0;
-    font-size: 1.35rem;
-}
-.price-title { 
-    font-size: 3.5rem; 
-    color: #fff176; 
-    margin-bottom: 12px;
-    font-weight: 700;
-}
-.pricing-cta-section p { 
-    margin-bottom: 25px; 
-    font-size: 0.95rem; 
-}
-.cta-subtext { 
-    margin-top: 15px; 
-    font-size: 0.82rem !important; 
-    opacity: 0.85; 
-}
-.cta-subtext img { 
-    width: 10px; 
-    vertical-align: middle; 
-    margin-right: 4px;
-}
-.bottom-credits {
-    margin-top: 70px;
-    border-top: 1px solid rgba(255,255,255,0.15);
-    padding-top: 25px;
-    font-size: 0.8rem;
-    opacity: 0.7;
-
-    /* Updated W4B responsive styling */
+/* Forces the navigation header flexbox row to balance perfectly with the new graphic sizes */
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
