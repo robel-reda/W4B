@@ -75,7 +75,7 @@ body {
 
 /* Big Hero Blue Card */
 .card-blue-dark {
-    background-color: #BEE3F8;
+    background-color: green;
     grid-column: span 2;
     flex-direction: row;
     text-align: left;
@@ -179,4 +179,21 @@ body {
         max-width: 100%;
         margin-bottom: 30px;
     }
+}
+footer {
+    width: 100%;
+    padding: 30px 20px;
+    text-align: center;
+    background-color: #1e1e24;
+    color: red;
+}
+
+footer img {
+    width: 30px;
+    height: 30px;
+    margin-top: 10px;
+}
+
+footer a {
+    display: inline-block;
 }
